@@ -10,15 +10,15 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <criterion/alloc.h>
-#include <criterion/assert.h>
+#include "ms_env.h"
+#include "ms_parsing.h"
 #include <criterion/criterion.h>
 #include <libft_mem.h>
-#include <stdlib.h>
 
-# define T(a) Test(minishell_parsing, a)
+#define T(a) Test(minishell_parsing, a)
 
 T(hello)
 {
-	cr_assert(true);
+	ms_set_env("HELLO", "WORLD");
+	cr_assert_str_eq(ms_expand_vars("hello $HELLO"), "hello WORLD");
 }
