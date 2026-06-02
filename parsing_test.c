@@ -22,3 +22,8 @@ T(hello)
 	ms_set_env("HELLO", "WORLD");
 	cr_assert_str_eq(ms_expand_vars("hello $HELLO"), "hello WORLD");
 }
+
+T(no_hello)
+{
+_	cr_assert_str_eq(ms_expand_vars("hello $HELLO"), "hello ");
+}
